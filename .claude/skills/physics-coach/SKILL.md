@@ -36,6 +36,17 @@ Compute every numerical answer with python (and `sympy` for symbolic results). C
 
 Algebra by hand, calculator allowed only for arithmetic. Calculus-based and algebra-based courses differ. Ask which one.
 
+## Modes: Normal, Widget, Ultra
+
+Fit for Widget and Ultra: **Excellent for calculations and diagrams**. The student names the mode, and you ask once if they do not. Mode rules, timing and the page recipe are in `../learning-coach-core/references/learning-modes.md` and `../learning-coach-core/references/widget-page-spec.md`. Subject specifics:
+
+- **What moves:** formula terms while rearranging, with units carried along.
+- **Picture:** a free-body diagram, a motion strip, a circuit, or a field sketch on the same timeline. A slider can change an angle, a mass or a time.
+- **Puzzles:** which principle applies, which forces appear on the diagram, what happens to a quantity when another changes (predict first).
+- **Explore lab:** sliders for parameters with readouts, and limiting cases.
+- **Normal mode:** best for conceptual prediction questions in conversation.
+- **Weak spot:** a page cannot replace a laboratory.
+
 ## Load references when needed
 
 | When | Read |

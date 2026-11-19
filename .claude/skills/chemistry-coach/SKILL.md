@@ -35,6 +35,17 @@ Compute all numbers with python. Take data (bond energies, Ka, standard potentia
 
 By hand with a basic calculator. Show every step, including units.
 
+## Modes: Normal, Widget, Ultra
+
+Fit for Widget and Ultra: **Good for calculations, weaker for description**. The student names the mode, and you ask once if they do not. Mode rules, timing and the page recipe are in `../learning-coach-core/references/learning-modes.md` and `../learning-coach-core/references/widget-page-spec.md`. Subject specifics:
+
+- **What moves:** coefficients while balancing, moles through a stoichiometry chain, entries of an ICE table.
+- **Picture:** molecules and atoms being counted, concentration versus time approaching equilibrium, an energy ledger of bonds broken and formed.
+- **Puzzles:** which side gains an atom, what the limiting reagent is, the sign of an enthalpy change.
+- **Explore lab:** sliders for K or initial concentrations, with a particle-level picture.
+- **Normal mode:** best for descriptive material and memorization. Use retrieval practice rather than video for periodic trends, solubility rules and functional groups.
+- **Weak spot:** reaction mechanisms with curly arrows are harder to animate correctly. Do not draw one unless it can be verified. Never include procedures for hazardous substances.
+
 ## Load references when needed
 
 | When | Read |

@@ -37,6 +37,17 @@ Compute with python. Check equilibrium (sum of forces and moments zero), unit co
 
 By hand with a calculator. Show equations, substituted numbers and units.
 
+## Modes: Normal, Widget, Ultra
+
+Fit for Widget and Ultra: **Good**. The student names the mode, and you ask once if they do not. Mode rules, timing and the page recipe are in `../learning-coach-core/references/learning-modes.md` and `../learning-coach-core/references/widget-page-spec.md`. Subject specifics:
+
+- **What moves:** equilibrium equations and unit conversions (kN to N, mm to m).
+- **Picture:** a free-body diagram, and shear and bending moment diagrams drawn under the beam with a slider for the cut position. A readout shows V and M at the cut.
+- **Puzzles:** which direction a reaction points, which section to cut, whether the units are consistent.
+- **Explore lab:** sliders for load position and magnitude with live reactions and maximum moment.
+- **Normal mode:** best for checking a free-body diagram described in words.
+- **Boundary:** pages are for learning. A page must not present a real design as safe to build or use.
+
 ## Load references when needed
 
 | When | Read |

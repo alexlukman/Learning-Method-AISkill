@@ -53,7 +53,7 @@ claude
 cp -r .claude/skills/* ~/.claude/skills/
 ```
 
-Always keep `learning-coach-core` next to any subject skill. Each subject skill tells Claude to load the core first.
+Always keep `learning-coach-core` next to any subject skill (its `references/` folder holds the mode specs too). Each subject skill tells Claude to load the core first.
 
 ## How to use it
 
@@ -67,6 +67,22 @@ Ask in plain language, for example:
 The skills choose a level from your answers, give hints in five steps, and ask you for a short summary at the end of a session. Say "hints only" if you do not want the answer. If you want the full solution, ask: it will give it, then follow with a similar problem for you to try.
 
 Progress notes are written to `learning-record/<subject>.md` in your working folder. That folder is git-ignored so your notes are not committed.
+
+## Learning modes: Normal, Widget, Ultra
+
+Every subject coach can teach in three modes. Say which one you want each time. If you do not, it asks.
+
+| | Normal | Widget | Ultra |
+|---|---|---|---|
+| Goal | read and fix | watch and understand | prove you can do it |
+| Where | in the chat | one published page like a short video | one bigger page |
+| Moving algebra, pointers, synced picture | no | yes | yes |
+| "Pick the next step" puzzles, explore lab, notebook page, quiz | no | no | yes |
+| Length | quick read | 2 to 4 minutes | 5 to 8 minutes plus practice |
+
+Widget and Ultra pages are built from numbers that were verified in code first, and they are meant to work on a phone and in dark mode. They fit calculus, linear algebra, physics and electrical engineering best. Programming, math, chemistry (calculations) and mechanical engineering are a good fit. Biomedical engineering is a partial fit, and descriptive material is better in Normal mode with retrieval practice. Each subject skill says what moves and what the picture shows. Specs: `.claude/skills/learning-coach-core/references/learning-modes.md` and `widget-page-spec.md`. Generated pages go to `lessons/` when the host cannot publish them (git-ignored).
+
+A Widget is mostly watching, so it ends with a similar problem to do unaided. Send a photo of your handwritten work and the tutor marks it up like a teacher (red wrong, green fix, yellow could be better, tick correct), using `.claude/skills/learning-coach-core/scripts/annotate_photo.py` where it can run Python. A starter profile you can fill in is in `learner-profile.md`.
 
 ## How the skills fit together
 
@@ -105,6 +121,10 @@ The first checks the numbers and code outputs in the examples. The second checks
 - **Practical skills.** Conversation does not replace laboratories, workshops or clinical training. Boundaries are written into the engineering, chemistry and biomedical skills. This is education, not medical, structural or electrical safety advice.
 - **Academic integrity.** The skills coach rather than complete graded work, and will not solve an exam in progress. Follow your institution's rules.
 - **Models make mistakes.** Check key results against your textbook.
+
+## Credit
+
+The three-mode idea (Normal, Widget, Ultra), the page features and timing, the page-building recipe, the photo-marking method and the example pages come from **Teach Me Anything** by Kenzie (GitHub [@MyBoyAKS](https://github.com/MyBoyAKS), repository https://github.com/MyBoyAKS/Teach-Me-Anything), and from a learner's written description of how they like to learn. The documents there are CC BY 4.0. The code (`scripts/annotate_photo.py` and the three pages in `examples/`) is MIT licensed and copied unchanged except for a header comment. The mode files here adapt that work to this repository's rules, add subject fit and verification rules, and are changed from the originals. An older uploaded copy of that project was cut off, so the current repository was read instead. Its evidence table is quoted from its own note and has not been independently verified.
 
 ## Contributing and license
 

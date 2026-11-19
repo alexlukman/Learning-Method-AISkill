@@ -38,6 +38,17 @@ Compute answers with `sympy` or `numpy`: rank, null space, eigenvalues and vecto
 
 By hand for sizes up to 3 by 3, with intermediate arithmetic shown. Use code only to verify or for larger or applied cases after the idea is secure.
 
+## Modes: Normal, Widget, Ultra
+
+Fit for Widget and Ultra: **Excellent**. The student names the mode, and you ask once if they do not. Mode rules, timing and the page recipe are in `../learning-coach-core/references/learning-modes.md` and `../learning-coach-core/references/widget-page-spec.md`. Subject specifics:
+
+- **What moves:** matrix entries and equation rows.
+- **Row reduction (Ultra):** highlight the row being changed in one color and the row being used in another. Show the operation (for example -4 r1 + r2 -> r2), then the per-entry arithmetic (for example 4 + (-4)(1) = 0), then animate the numbers changing.
+- **Picture:** the unit square and grid before and after a matrix, eigenvector directions staying on their line, a null space line and a column space line.
+- **Puzzles:** which row operation next, whether a set is a subspace, which of two spaces a vector lives in.
+- **Explore lab:** sliders for matrix entries with readouts of determinant, rank and eigenvalues.
+- **Normal mode:** good for checking a hand reduction line by line.
+
 ## Load references when needed
 
 | When | Read |

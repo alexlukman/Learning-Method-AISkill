@@ -8,7 +8,8 @@ Checks (these are structural checks only, they do not test teaching quality):
   2. name equals the folder name, uses lowercase letters, digits and hyphens, at most 64 chars.
   3. description is non-empty and at most 1024 characters, with no angle brackets.
   4. SKILL.md is at most 500 lines.
-  5. Every relative `references/...` file mentioned in a SKILL.md exists.
+  5. Every `references/...` and `../<skill>/references/...` file mentioned in a SKILL.md exists.
+  5b. Every subject skill points to the shared learning-modes reference.
   6. Every subject skill refers to learning-coach-core.
   7. No em dashes or en dashes in any text file in the repository.
   8. Every worked-dialogues file is non-empty and every references file starts with a heading.
@@ -68,9 +69,11 @@ for d in skill_dirs:
         bad(f"{d}: description contains angle brackets")
     if text.count("\n") + 1 > 500:
         bad(f"{d}: SKILL.md over 500 lines")
-    for ref in set(re.findall(r"`(references/[A-Za-z0-9_./-]+\.md)`", text)):
-        if not os.path.isfile(os.path.join(SKILLS, d, ref)):
+    for ref in set(re.findall(r"`((?:\.\./[a-z0-9-]+/)?references/[A-Za-z0-9_./-]+\.md)`", text)):
+        if not os.path.isfile(os.path.normpath(os.path.join(SKILLS, d, ref))):
             bad(f"{d}: referenced file missing: {ref}")
+    if d != "learning-coach-core" and "learning-modes.md" not in text:
+        bad(f"{d}: does not point to learning-modes.md")
     if d != "learning-coach-core" and "learning-coach-core" not in text:
         bad(f"{d}: does not mention learning-coach-core")
     refdir = os.path.join(SKILLS, d, "references")
@@ -81,6 +84,18 @@ for d in skill_dirs:
                 bad(f"{d}/references/{fn}: empty")
             elif not body.lstrip().startswith("#"):
                 bad(f"{d}/references/{fn}: does not start with a heading")
+
+# Helper scripts compile, and example files exist
+core = os.path.join(SKILLS, "learning-coach-core")
+for fn in sorted(os.listdir(os.path.join(core, "scripts"))) if os.path.isdir(os.path.join(core, "scripts")) else []:
+    if fn.endswith(".py"):
+        try:
+            compile(open(os.path.join(core, "scripts", fn), encoding="utf-8").read(), fn, "exec")
+        except SyntaxError as e:
+            bad(f"scripts/{fn}: does not compile: {e}")
+for fn in ("widget-demo-basic.html", "widget-demo-pointers.html", "ultra-puzzle-demo.html", "NOTICE.md", "LICENSE-CODE-MIT.txt"):
+    if not os.path.isfile(os.path.join(core, "examples", fn)):
+        bad(f"examples/{fn} missing")
 
 # Dash check across text files
 for base, dirs, files in os.walk(ROOT):

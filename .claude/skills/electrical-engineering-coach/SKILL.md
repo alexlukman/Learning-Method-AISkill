@@ -36,6 +36,17 @@ Compute with python or `sympy`. Check KCL, KVL and power balance. Use ngspice or
 
 By hand for networks up to about four nodes. Use code for larger networks after the method is understood.
 
+## Modes: Normal, Widget, Ultra
+
+Fit for Widget and Ultra: **Excellent**. The student names the mode, and you ask once if they do not. Mode rules, timing and the page recipe are in `../learning-coach-core/references/learning-modes.md` and `../learning-coach-core/references/widget-page-spec.md`. Subject specifics:
+
+- **What moves:** circuit equations while simplifying (series, parallel, Thevenin steps).
+- **Picture:** a clean circuit diagram with node voltages and branch currents, and for transients a voltage curve with a dot moving in time and a readout of v(t) and the time constant.
+- **Puzzles:** series or parallel, what the source becomes when turned off, what the capacitor voltage is after one time constant.
+- **Explore lab:** sliders for R and C with live tau and curve, a gallery of open, short and loaded cases.
+- **Normal mode:** best for debugging a hand analysis.
+- **Boundary:** no hands-on mains instructions, in any mode.
+
 ## Load references when needed
 
 | When | Read |

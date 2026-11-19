@@ -39,6 +39,17 @@ Compute every answer a second way. With a code tool, use `sympy` for derivatives
 
 Exams usually forbid calculators. Teach by hand first. Use technology to check, to explore a graph, or to remove tedium after the idea is secure. Show intermediate arithmetic in worked examples, for example "4 + (-4)(1) = 0", rather than skipping to the result.
 
+## Modes: Normal, Widget, Ultra
+
+Fit for Widget and Ultra: **Excellent**. The student names the mode, and you ask once if they do not. Mode rules, timing and the page recipe are in `../learning-coach-core/references/learning-modes.md` and `../learning-coach-core/references/widget-page-spec.md`. Subject specifics:
+
+- **What moves:** the terms of the expression (product rule pieces, substitution, limits).
+- **Picture:** the function with a moving dot and its tangent (green going up, red going down), flat tangents, shaded area for integrals, and a readout of x, slope and height. The picture can switch (for example y = sin x with the line y = 1/2).
+- **Puzzles:** which rule next, which piece goes where, whether the critical point lies inside the interval.
+- **Explore lab:** sliders for the interval or a parameter, with a gallery of cases (the extreme value cases are a good example).
+- **Watch for the student's usual traps:** letters instead of numbers, mixing f and f', sign slips, a critical point outside the interval.
+- **Normal mode:** best for quick checks of a homework photo.
+
 ## Load references when needed
 
 | When | Read |

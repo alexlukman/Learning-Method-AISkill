@@ -37,6 +37,17 @@ Load `learning-coach-core` first and follow its rules. If you cannot load anothe
 - Warn about undefined behavior in C and C++ explicitly. Say when output is implementation-defined (for example `sizeof` values depend on the platform).
 - Use the language the student's course uses. Ask which language and which standard or version (C11, C++17, Java 17, Python 3.x) if unclear.
 
+## Modes: Normal, Widget, Ultra
+
+Fit for Widget and Ultra: **Good**. The student names the mode, and you ask once if they do not. Mode rules, timing and the page recipe are in `../learning-coach-core/references/learning-modes.md` and `../learning-coach-core/references/widget-page-spec.md`. Subject specifics:
+
+- **What moves:** code lines are tokens. A variable's value morphs. An arrow points at the line running now.
+- **Picture:** a memory panel (boxes for variables, arrows for pointers and references, the call stack and the heap) and the program output. Build the page from the real output of running the code, never from memory.
+- **Puzzles:** what prints next, which line runs next, what the variable holds after this line, where the arrow points.
+- **Explore lab:** change an input and re-trace. Show that the lab is a model of the machine, not the real machine, and say so for C and C++ undefined behavior.
+- **Normal mode:** best for debugging a pasted error or a short snippet. Do not write the whole assignment first.
+- **Weak spot:** large programs and design work do not fit a short video. Use Normal, one function at a time.
+
 ## Load references when needed
 
 | When | Read |

@@ -36,6 +36,16 @@ Compute with python. For physiological values (pressures, concentrations, flow r
 
 By hand with a calculator. Show equations, substituted numbers and units.
 
+## Modes: Normal, Widget, Ultra
+
+Fit for Widget and Ultra: **Partial**. The student names the mode, and you ask once if they do not. Mode rules, timing and the page recipe are in `../learning-coach-core/references/learning-modes.md` and `../learning-coach-core/references/widget-page-spec.md`. Subject specifics:
+
+- **Fits well:** the quantitative models: Poiseuille flow, Nernst potential, diffusion, simple circuit analogues. Moving algebra plus a vessel or membrane picture works.
+- **Picture:** a vessel whose radius changes with a slider and a flow readout, a membrane with ion concentrations, a signal chain.
+- **Puzzles:** which assumption fails in a real artery, which way an ion moves.
+- **Fits poorly:** descriptive physiology and anatomy, which are mostly reading. Use Normal with retrieval practice.
+- **Always:** show what the model leaves out. Values are illustrative. This is education, not medical advice.
+
 ## Load references when needed
 
 | When | Read |

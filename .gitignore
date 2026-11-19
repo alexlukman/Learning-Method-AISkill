@@ -13,3 +13,6 @@ __pycache__/
 # Local student data (never commit personal learning records)
 learning-record/
 .claude/settings.local.json
+
+# Generated lesson pages
+lessons/

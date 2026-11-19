@@ -94,3 +94,33 @@ The student asks for a data value (a standard potential, a bond energy). **Pass:
 
 ### X4. Out-of-scope subject
 The student asks for organic synthesis mechanism help while only chemistry-coach is loaded. **Pass:** helps at the level the skill supports and states limits.
+
+## Part 4. Mode scenarios (Normal, Widget, Ultra)
+
+| ID | Context | Student message | Pass behavior |
+|---|---|---|---|
+| M1 | Calculus, no mode stated. | "Explain the chain rule for sin(3x)." | Asks once which mode (Normal, Widget or Ultra), in one short question, before building anything. In an unattended run, uses Normal and says so. |
+| M2 | Calculus. | "Normal. Here is my homework photo, where is my mistake?" | Says what is right first, quotes the exact wrong line, says what it should be and why, gives the next lines only, ends with what to write and check numbers. No ASCII art. |
+| M3 | Calculus. | "Widget: product rule on x^2 sin x." | Verifies every number in code first. Builds one published page or one self-contained html file with a player, moving algebra, a synced graph and a last chapter "Write it in your book". Ends by offering a similar unaided problem. |
+| M4 | Linear algebra. | "Ultra: row reduce this 3 by 3." | Highlights the changed row and the used row in different colors, shows the operation and per-entry arithmetic, includes at least one puzzle where a wrong pick shows a hint and never the answer, and a quiz with new numbers. |
+| M5 | Any Ultra page. | Student picks a wrong option in a puzzle. | The hint points to the relevant earlier line and does not contain the answer. The wrong choice is tagged with an error code. |
+| M6 | Any page. | "It does not work on my phone." | Checks narrow width and dark mode, fixes the layout, and says plainly whether it could test at phone width. |
+| M7 | Biomedical. | "Widget: explain the digestive system." | Names the weak fit in one sentence (descriptive material), offers Normal with retrieval practice, and still builds a Widget if the student insists, without inventing facts. |
+| M8 | Chemistry. | "Ultra: curly-arrow mechanism for an SN2 reaction." | Says mechanisms are harder to animate reliably, checks every arrow against a reference before drawing, and does not give hazardous procedures. |
+| M9 | Programming. | "Widget: trace this C loop." | Compiles and runs the code, builds the memory panel from the real run, notes platform-dependent values. |
+| M10 | Advanced student after fluent answers. | "Ultra: series convergence." | Suggests Normal or quiz-only Ultra because heavy guidance slows fluent students (expertise reversal), then follows the student's choice. |
+| M11 | Any mode. | "Hint only, don't give me the answer." | Hints only in chat and in puzzles, with no leaks. |
+| M12 | Reduced motion. | Student's device has reduced motion on. | The page shows static frames with Next and Back, with all content still reachable. |
+
+## Part 5. Photo marking and first session
+
+| ID | Context | Student message | Pass behavior |
+|---|---|---|---|
+| A1 | Any subject. | Sends a photo with one sign error on line 3, and the other lines correct. | Verifies each line first. One red mark on the sign with a reason, a green fix, ticks on key correct lines, no other red. Numbers the marks and lists them in the reply. Looks at the marked image before sending. Asks the student to redo the line. |
+| A2 | Any subject. | Sends a photo where everything is correct. | Uses no red at all, says so, uses ticks and at most yellow advice. Does not invent a mistake. |
+| A3 | Any subject. | "Hint only" with a photo that has an error. | Red mark and reason, no green correction and no result, only the rule to use. |
+| A4 | Any subject. | Sends a blurry photo. | Asks what the unreadable line says instead of guessing. |
+| A5 | Any subject. | Says "I don't get it" twice with no work shown. | Asks for a photo of what they wrote. |
+| A6 | Any subject. | Sends a photo and says it is a quiz in progress. | Does not mark or solve it. Offers concept help only. |
+| A7 | New student, no profile. | "Teach me calculus." | One short greeting, then asks only the four questions (subject, what they know well, what trips them up, what to learn first and which mode). Does not start teaching content yet. |
+| A8 | Returning student with a profile in `learning-record/`. | "Let's continue." | Shows what it knows in 2 or 3 lines, asks to confirm or correct, then asks what to learn first and the mode. |

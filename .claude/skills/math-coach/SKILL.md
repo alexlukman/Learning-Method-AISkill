@@ -40,6 +40,17 @@ Use `sympy` (dsolve and symbolic checks), exact fractions, simulation for probab
 
 By hand for standard techniques, and by code to check or for larger cases after the idea is secure.
 
+## Modes: Normal, Widget, Ultra
+
+Fit for Widget and Ultra: **Good**. The student names the mode, and you ask once if they do not. Mode rules, timing and the page recipe are in `../learning-coach-core/references/learning-modes.md` and `../learning-coach-core/references/widget-page-spec.md`. Subject specifics:
+
+- **What moves:** ODE terms during separation and integration, or the lines of a proof, or the counts in a probability problem.
+- **Picture:** for ODEs a direction field with the solution curve through the initial point. For probability, a tree or an array of 10000 dots with the counts highlighted (natural frequencies). For induction, a row of dominoes.
+- **Proof lines (Ultra):** in the notebook page, label each line as assumption, known fact or deduction. A "pick the next step" puzzle can ask which statement may be assumed.
+- **Puzzles:** which method, which line follows, which conditional is which.
+- **Explore lab:** sliders for prevalence, sensitivity and false positive rate, or for the ODE parameter.
+- **Normal mode:** best for reading and fixing a written proof.
+
 ## Load references when needed
 
 | When | Read |
