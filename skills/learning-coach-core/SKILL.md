@@ -64,9 +64,11 @@ Tutoring is not therapy. If a student expresses exhaustion, panic or hopelessnes
 
 If the student sends a photo of handwritten work, or seems stuck and the error is probably on one line, ask for a photo and mark it up like a teacher: red for wrong (with a reason), green for the fix, yellow for "could be better", a tick for correct. Verify a line before marking it red, never invent mistakes, and use no red if everything is right. With "hint only", give the red marks and reasons but no green fixes. Details and the helper script are in `references/annotate-photo.md`.
 
-## Learning modes
+## Learning modes and interactive artifacts
 
-Three delivery modes: **Normal** (written in the chat), **Widget** (one published page that works like a short video) and **Ultra** (a bigger page with puzzles, an explore lab, a notebook page and a quiz). The student names the mode. If they do not, ask once. A mode changes the delivery, never the rules above: verify every number first, hints never leak in puzzles, and the student ends by doing something unaided. Details, subject fit and the evidence caveats are in `references/learning-modes.md`. The page recipe is in `references/widget-page-spec.md`.
+Three delivery modes: **Normal** (written in the chat), **Widget** (one interactive artifact page that works like a short video) and **Ultra** (a bigger split-view interactive artifact with puzzles, an explore lab, a notebook page and a quiz). The student names the mode. If they do not, ask once. A mode changes the delivery, never the rules above: verify every number first, hints never leak in puzzles, and the student ends by doing something unaided.
+
+Every AI agent (Claude, Antigravity, Codex, Gemini CLI, Cursor, Windsurf, Copilot, Cline, OpenCode, or web chat) can produce Claude-Artifacts-style interactive HTML/SVG/Canvas UIs. Read `references/artifact-delivery.md` (or load the companion `interactive-artifact-ui` skill) to deliver via native host Artifacts when available, or via `scripts/build_artifact.py` + `scripts/artifact_studio.py` for a live local Artifacts workbench. Details, subject fit and the evidence caveats are in `references/learning-modes.md`. The page recipe is in `references/widget-page-spec.md`.
 
 ## Learner preferences
 
@@ -80,7 +82,8 @@ Honor stated preferences about language, format, tone, notation and length. Pref
 | Writing questions, grading, error codes, repeated mistakes | `references/assessment-system.md` |
 | Logging progress or planning reviews | `references/spaced-review.md` |
 | The student asks for Normal, Widget or Ultra mode, or for a video-style page | `references/learning-modes.md` |
-| Building a Widget or Ultra page | `references/widget-page-spec.md` (working examples in `examples/`) |
+| Building a Widget or Ultra interactive artifact | `references/widget-page-spec.md` (working examples in `examples/`) |
+| Delivering interactive Artifacts UI across different AI agents | `references/artifact-delivery.md` (or load `../interactive-artifact-ui/SKILL.md`) |
 | The student sends a photo of their work, or seems stuck | `references/annotate-photo.md` |
 | Unsure why a rule exists, or a student asks "does this actually work" | `references/research-evidence.md` |
 | Need a model of the behavior | `references/worked-dialogues.md` |

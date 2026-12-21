@@ -1,0 +1,279 @@
+{
+  "title": "Product Rule on x^2 sin(x)",
+  "subtitle": "Offline-first Ultra Artifact compiled from SymPy-verified calculus values",
+  "subject": "Calculus",
+  "mode": "ultra",
+  "objective": "Apply (fg)' = f'g + fg' without multiplying derivatives directly, then verify numerically at x = pi.",
+  "shelf": [
+    {"id": "r1", "label": "Product rule", "tex": "(fg)' = f'g + fg'"},
+    {"id": "r2", "label": "Power rule", "tex": "\\frac{d}{dx}(x^2) = 2x"},
+    {"id": "r3", "label": "Sine derivative", "tex": "\\frac{d}{dx}(\\sin x) = \\cos x"}
+  ],
+  "chapters": [
+    {
+      "name": "1. Spot the product",
+      "frames": [
+        {
+          "chip": "Chapter 1: Identify f(x) and g(x)",
+          "say": "We want the derivative of x^2 multiplied by sin(x).",
+          "note": "Trap alert: (fg)' is NOT f' times g'. Both factors change as x moves, so each gets a turn.",
+          "hold": 6.5,
+          "row": [
+            {"id": "ddx", "tex": "\\frac{d}{dx}\\left["},
+            {"id": "f", "tex": "x^2", "cls": "c-ln"},
+            {"id": "dot", "tex": "\\cdot"},
+            {"id": "g", "tex": "\\sin(x)", "cls": "c-tan"},
+            {"id": "rb", "tex": "\\right]"}
+          ],
+          "pointers": [
+            {"ids": ["f"], "label": "first factor f(x)", "side": "top", "color": "blue"},
+            {"ids": ["g"], "label": "second factor g(x)", "side": "bottom", "color": "orange"}
+          ],
+          "visual": {
+            "type": "function_plot",
+            "xRange": [-3.5, 3.5],
+            "yRange": [-6, 6],
+            "curves": [
+              {"label": "y = x^2 sin(x)", "expr": "x*x*Math.sin(x)", "color": "blue"}
+            ],
+            "point": {
+              "xFrom": 0.4,
+              "xTo": 1.4,
+              "curve": "x*x*Math.sin(x)",
+              "slopeExpr": "2*x*Math.sin(x) + x*x*Math.cos(x)",
+              "showTangent": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Differentiate each piece",
+      "frames": [
+        {
+          "chip": "Chapter 2: Compute f'(x) and g'(x)",
+          "say": "Find each factor's derivative separately before assembling the rule.",
+          "note": "Check with real numbers: at x = 1, f(1) = 1 and f'(1) = 2.",
+          "hold": 6.5,
+          "row": [
+            {"id": "fp_lbl", "tex": "f'(x) ="},
+            {"id": "fp", "tex": "2x", "cls": "c-ln c-shelf"},
+            {"id": "sep", "tex": ",\\quad"},
+            {"id": "gp_lbl", "tex": "g'(x) ="},
+            {"id": "gp", "tex": "\\cos(x)", "cls": "c-tan c-shelf"}
+          ],
+          "pointers": [
+            {"ids": ["fp"], "label": "power rule on x^2", "side": "top", "color": "blue"},
+            {"ids": ["gp"], "label": "trig rule on sin(x)", "side": "bottom", "color": "orange"}
+          ],
+          "visual": {
+            "type": "function_plot",
+            "xRange": [-3.5, 3.5],
+            "yRange": [-6, 6],
+            "curves": [
+              {"label": "y = x^2 sin(x)", "expr": "x*x*Math.sin(x)", "color": "blue"},
+              {"label": "y' = 2x sin(x) + x^2 cos(x)", "expr": "2*x*Math.sin(x) + x*x*Math.cos(x)", "color": "green", "dashed": true}
+            ],
+            "point": {
+              "xFrom": 1.4,
+              "xTo": 2.2,
+              "curve": "x*x*Math.sin(x)",
+              "slopeExpr": "2*x*Math.sin(x) + x*x*Math.cos(x)",
+              "showTangent": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Assemble f'g + fg'",
+      "frames": [
+        {
+          "chip": "Chapter 3: Build the two terms",
+          "say": "Term 1 differentiates f while keeping g. Term 2 keeps f while differentiating g.",
+          "note": "Notice the plus sign between terms. Each factor is differentiated in exactly one term.",
+          "hold": 7.0,
+          "row": [
+            {"id": "fp", "tex": "2x", "cls": "c-ln"},
+            {"id": "g", "tex": "\\sin(x)", "cls": "c-tan"},
+            {"id": "plus", "tex": "+"},
+            {"id": "f", "tex": "x^2", "cls": "c-ln"},
+            {"id": "gp", "tex": "\\cos(x)", "cls": "c-tan"}
+          ],
+          "pointers": [
+            {"ids": ["fp", "g"], "label": "f' times g", "side": "top", "color": "blue"},
+            {"ids": ["f", "gp"], "label": "f times g'", "side": "bottom", "color": "orange"}
+          ],
+          "visual": {
+            "type": "function_plot",
+            "xRange": [-3.5, 3.5],
+            "yRange": [-11, 8],
+            "curves": [
+              {"label": "y = x^2 sin(x)", "expr": "x*x*Math.sin(x)", "color": "blue"},
+              {"label": "y'", "expr": "2*x*Math.sin(x) + x*x*Math.cos(x)", "color": "green", "dashed": true}
+            ],
+            "point": {
+              "xFrom": 2.2,
+              "xTo": 3.14159265,
+              "curve": "x*x*Math.sin(x)",
+              "slopeExpr": "2*x*Math.sin(x) + x*x*Math.cos(x)",
+              "showTangent": true
+            },
+            "markers": [
+              {"x": 3.14159265, "y": 0, "label": "x = pi (slope = -pi^2)", "color": "red"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Verify at x = pi",
+      "frames": [
+        {
+          "chip": "Chapter 4: Sanity-check at x = pi",
+          "say": "Plug x = pi into 2x sin(x) + x^2 cos(x): since sin(pi) = 0 and cos(pi) = -1, the slope is -pi^2.",
+          "note": "Exact check: 2*pi*(0) + pi^2*(-1) = -pi^2 approx -9.8696. Notice the curve plunges steeply down at x = pi.",
+          "hold": 7.5,
+          "row": [
+            {"id": "lhs", "tex": "y'(\\pi) ="},
+            {"id": "t1", "tex": "2\\pi(0)", "cls": "c-mut"},
+            {"id": "plus", "tex": "+"},
+            {"id": "t2", "tex": "\\pi^2(-1)", "cls": "c-tan"}
+          ],
+          "visual": {
+            "type": "function_plot",
+            "xRange": [-1, 3.8],
+            "yRange": [-4, 6],
+            "curves": [
+              {"label": "y = x^2 sin(x)", "expr": "x*x*Math.sin(x)", "color": "blue"}
+            ],
+            "point": {
+              "xFrom": 3.14159265,
+              "xTo": 3.14159265,
+              "curve": "x*x*Math.sin(x)",
+              "slopeExpr": "2*x*Math.sin(x) + x*x*Math.cos(x)",
+              "showTangent": true
+            },
+            "markers": [
+              {"x": 3.14159265, "y": 0, "label": "(pi, 0), slope = -9.87", "color": "red"}
+            ]
+          }
+        },
+        {
+          "chip": "Write it in your book",
+          "say": "The zero term cancels out, leaving the verified final answer.",
+          "note": "Copy the green answer and test the wrong formula (2x cos x at x = pi gives -2 pi approx -6.28, which misses the steep drop).",
+          "hold": 8.0,
+          "row": [
+            {"id": "lhs", "tex": "y'(x) ="},
+            {"id": "ans", "tex": "2x\\sin(x) + x^2\\cos(x)", "cls": "c-ans"},
+            {"br": true},
+            {"id": "chk", "tex": "y'(\\pi) = -\\pi^2 \\approx -9.87", "cls": "c-ok"}
+          ],
+          "visual": {
+            "type": "function_plot",
+            "xRange": [-3.5, 3.5],
+            "yRange": [-6, 6],
+            "curves": [
+              {"label": "y = x^2 sin(x)", "expr": "x*x*Math.sin(x)", "color": "blue"}
+            ],
+            "markers": [
+              {"x": 0, "y": 0, "label": "(0, 0) flat", "color": "green"},
+              {"x": 3.14159265, "y": 0, "label": "(pi, 0) slope -pi^2", "color": "red"}
+            ],
+            "readout": "Verified: f'(x) = 2x sin(x) + x^2 cos(x)"
+          }
+        }
+      ]
+    }
+  ],
+  "puzzles": [
+    {
+      "afterChapter": 1,
+      "prompt": "Pick the next step: with f(x) = x^2 and g(x) = sin(x), how do we assemble (fg)'?",
+      "equation": "\\frac{d}{dx}[x^2 \\sin(x)] = ?",
+      "options": [
+        {
+          "tex": "2x \\cdot \\cos(x)",
+          "correct": false,
+          "errorCode": "C",
+          "hint": "Look at the Rule Shelf: does the Product Rule multiply f' and g' together, or add two terms where one factor stays untouched in each?"
+        },
+        {
+          "tex": "2x\\sin(x) + x^2\\cos(x)",
+          "correct": true,
+          "feedback": "Right! First term is f'g = 2x sin(x), second term is fg' = x^2 cos(x)."
+        },
+        {
+          "tex": "2x\\sin(x) - x^2\\cos(x)",
+          "correct": false,
+          "errorCode": "S",
+          "hint": "Check both the sign in the Product Rule and the sign of d/dx(sin x)."
+        },
+        {
+          "tex": "x^2\\sin(x) + 2x\\cos(x)",
+          "correct": false,
+          "errorCode": "P",
+          "hint": "In the first term neither factor was differentiated, and in the second term both were differentiated. Each term needs exactly one derivative."
+        }
+      ]
+    }
+  ],
+  "lab": {
+    "title": "Explore Lab: Tangent Slope of y = x^2 sin(a x)",
+    "description": "Move x0 and frequency a to watch the tangent line and verified derivative slope update live.",
+    "xRange": [-3.5, 3.5],
+    "yRange": [-8, 8],
+    "sliders": [
+      {"id": "x0", "label": "Point x0", "min": -3.2, "max": 3.2, "step": 0.1, "default": 1.0},
+      {"id": "a", "label": "Frequency a", "min": 0.5, "max": 2.0, "step": 0.1, "default": 1.0}
+    ],
+    "curveExpr": "x*x*Math.sin(p.a*x)",
+    "derivExpr": "2*x*Math.sin(p.a*x) + p.a*x*x*Math.cos(p.a*x)",
+    "cases": [
+      {"label": "Flat origin (x0 = 0)", "values": {"x0": 0, "a": 1.0}, "badge": "check"},
+      {"label": "Rising slope (x0 = 1.0)", "values": {"x0": 1.0, "a": 1.0}, "badge": "check"},
+      {"label": "Near peak (x0 = 2.3)", "values": {"x0": 2.3, "a": 1.0}, "badge": "warn"},
+      {"label": "Steep drop (x0 = 3.1)", "values": {"x0": 3.1, "a": 1.0}, "badge": "warn"}
+    ],
+    "peek": "Verified at x0 = 1, a = 1: y(1) = sin(1) approx 0.8415, y'(1) = 2 sin(1) + cos(1) approx 2.2232."
+  },
+  "notebook": {
+    "title": "Notebook Page: Fixing the Classic Product Rule Slip",
+    "lines": [
+      {"status": "ok", "tex": "f(x) = x^2,\\quad g(x) = \\sin(x)", "why": "Label both factors first so you never lose a piece."},
+      {"status": "bad", "tex": "y' = (2x)(\\cos x)", "reason": "Conceptual error (code C): differentiating a product is not the product of derivatives.", "fix": "y' = f'g + fg' = 2x\\sin(x) + x^2\\cos(x)"},
+      {"status": "next", "tex": "y'(\\pi) = 2\\pi\\sin(\\pi) + \\pi^2\\cos(\\pi) = -\\pi^2", "why": "Quick plug-back check confirms the steep negative slope at x = pi."}
+    ]
+  },
+  "quiz": {
+    "plugBack": "At x = 0: y'(0) = 2(0)sin(0) + 0^2 cos(0) = 0, matching the flat tangent at the origin.",
+    "questions": [
+      {
+        "prompt": "Find d/dx [x^3 e^(2x)] without multiplying derivatives directly.",
+        "options": [
+          {"tex": "3x^2 \\cdot 2e^{2x}", "correct": false, "errorCode": "C", "explain": "That multiplies f' and g'. Apply f'g + fg' instead."},
+          {"tex": "e^{2x}(3x^2 + 2x^3)", "correct": true, "explain": "f'g + fg' = 3x^2 e^(2x) + x^3 (2 e^(2x)) = e^(2x)(3x^2 + 2x^3)."},
+          {"tex": "e^{2x}(3x^2 + x^3)", "correct": false, "errorCode": "P", "explain": "Missing the chain-rule factor of 2 from differentiating e^(2x)."}
+        ]
+      },
+      {
+        "prompt": "Evaluate d/dx [x cos(x)] at x = pi/2.",
+        "options": [
+          {"tex": "-\\frac{\\pi}{2}", "correct": true, "explain": "d/dx[x cos x] = cos x - x sin x. At pi/2, cos(pi/2) = 0 and sin(pi/2) = 1, giving -pi/2."},
+          {"tex": "\\frac{\\pi}{2}", "correct": false, "errorCode": "S", "explain": "Sign slip: d/dx(cos x) = -sin x, not +sin x."},
+          {"tex": "-1", "correct": false, "errorCode": "C", "explain": "Multiplying derivatives gives 1 * (-sin(pi/2)) = -1, missing the x factor."}
+        ]
+      },
+      {
+        "prompt": "If f(2) = 3, f'(2) = -1, g(2) = 5, g'(2) = 4, what is (fg)'(2)?",
+        "options": [
+          {"tex": "-4", "correct": false, "errorCode": "C", "explain": "-1 * 4 = -4 multiplies f'(2) and g'(2) directly."},
+          {"tex": "7", "correct": true, "explain": "f'(2)g(2) + f(2)g'(2) = (-1)(5) + (3)(4) = -5 + 12 = 7."},
+          {"tex": "17", "correct": false, "errorCode": "S", "explain": "Sign slip on (-1)(5): -5 + 12 = 7, not +5 + 12 = 17."}
+        ]
+      }
+    ]
+  },
+  "unaided_prompt": "Now prove you can do it unaided: differentiate h(x) = x^3 cos(x) by hand, check h'(pi), and tell your tutor your result and why you chose each step."
+}

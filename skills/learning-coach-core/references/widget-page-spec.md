@@ -9,12 +9,15 @@ A build recipe for the interactive lesson page. Sections 2 and 4 to 6 and the da
 3. Write the chapter list: 4 to 8 chapters for Widget, up to 8 plus puzzles and a quiz for Ultra. Each chapter has one idea, a chip title, one main sentence, the maths before and after, a note, and a picture state.
 4. Decide the picture: a function graph, a diagram, a code memory panel, a circuit, a beam. Draw it as SVG or canvas. Never ASCII art.
 
-## 2. Architecture
+## 2. Architecture (offline-first and CSP-safe)
 
-- One self-contained HTML file. Inline CSS and JavaScript. Typeset maths with MathJax 3.2.2 (`tex-svg`), loaded from a public CDN. If MathJax fails to load, show the plain-text form of each expression so the lesson still reads.
+- One self-contained HTML file with inline CSS and JavaScript, and **zero required external CDN calls**. External script tags (like MathJax or Google Fonts) are blocked in strict CSP artifact iframes and fail offline, leaving blank `0:00 / 0:00` screens.
+- Use the built-in lightweight TeX-to-HTML/SVG math renderer bundled by `scripts/build_artifact.py` (supports fractions, roots, superscripts, subscripts, Greek letters, calculus operators, vectors, and symbols completely offline). Never block rendering on an external CDN callback.
+- Preferred build path (works reliably across all models and agents): compute and verify all math/code values in Python, write a structured JSON lesson spec, and compile it with `python3 scripts/build_artifact.py lesson.json -o lessons/lesson.html`.
+- Manual HTML fallback (for agents without a shell): follow sections 3 to 11 below to emit a single self-contained offline HTML artifact directly.
 - State is one number: the timeline position `t` in seconds. Everything on screen is `render(t)`, a pure function of `t` and the chapter data. Play advances `t`. The slider sets `t`. Scrubbing back and forth is therefore smooth and cannot desync.
 - Chapters are an array of `{id, start, end, chip, sentence, note, mathBefore, mathAfter, pointers, picture}`. Chapter ticks and the chapter list are generated from it.
-- Ultra adds `puzzles` (between chapters), `lab`, `notebook` and `quiz` sections below the player, each independent of `t`.
+- Ultra adds `puzzles` (between chapters), `lab`, `notebook` and `quiz` sections, each independent of `t`, plus a theme toggle (Auto/Light/Dark) and a "Copy progress summary" action so the student can paste unaided quiz results back to any AI agent.
 
 ## 3. Screen layout (top to bottom)
 
@@ -64,7 +67,7 @@ The picture animates over the same chapter times: a dot sliding on a curve with 
 - Works in dark mode: define colors as CSS variables with a `prefers-color-scheme: dark` set. Test both.
 - Respect `prefers-reduced-motion`: show static frames with Next and Back buttons.
 - Real typeset maths for any formula. A calculator is not assumed: show hand methods when the student has no calculator in exams.
-- No personal data on the page beyond what the student supplied for this lesson. No analytics, no external calls other than the maths library and fonts.
+- No personal data on the page beyond what the student supplied for this lesson. No analytics, no external calls, and no external CDN dependencies required for rendering.
 
 ## 9. Per-subject picture and token ideas
 
@@ -114,4 +117,4 @@ const BR = {br: true};                                    // line break
 
 **Player.** A range input from 0 to the total time calls `render(value)`. A play loop with `requestAnimationFrame` multiplies the time step by the speed. Chapter ticks sit at `chapter.start / total`. Chapter buttons jump to `start + TR`.
 
-**Examples.** Read `../examples/widget-demo-basic.html`, `widget-demo-pointers.html` and `ultra-puzzle-demo.html` for working code. Their code is MIT licensed, see `../examples/NOTICE.md`.
+**Examples.** Read `../examples/calculus-ultra-artifact.json` and `../examples/calculus-ultra-artifact.html` for a complete offline-first Ultra artifact built by `scripts/build_artifact.py`, and `../examples/widget-demo-basic.html`, `widget-demo-pointers.html` and `ultra-puzzle-demo.html` for the original Teach Me Anything MIT reference demos (see `../examples/NOTICE.md`).

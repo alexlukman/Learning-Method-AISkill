@@ -13,7 +13,7 @@ Evidence levels used across the repository:
 
 Verification status: items marked **[verified]** had their title, authors, year and key claim confirmed in a web search during construction. Items marked **[not re-verified]** are cited from the builder's background knowledge and should be checked before anyone relies on them. No effect size here comes from a source that was not seen.
 
-There is **no verified controlled study of Claude-based tutoring** in this record. Evidence about "AI tutors" comes from GPT-family tools and one custom tutor. It is Level B or C for this skill.
+There is **no verified controlled study of this skill suite on any specific LLM agent** (Claude, Gemini, GPT/Codex, or open-weight models) in this record. Evidence about "AI tutors" comes from GPT-family tools and one custom tutor. It is Level B or C for this skill.
 
 ## 1. Study records
 
@@ -130,7 +130,7 @@ There is **no verified controlled study of Claude-based tutoring** in this recor
 
 ## 4. Gaps and contradictions
 
-- No verified controlled study of Claude as tutor. No verified study for calculus, linear algebra, chemistry, mechanical, electrical or biomedical engineering with AI tutors at university level.
+- No verified controlled study of this skill suite across AI agents as a tutor. No verified study for calculus, linear algebra, chemistry, mechanical, electrical or biomedical engineering with AI tutors at university level.
 - Kestin 2025 is positive for a designed tutor; Bastani 2025 and Fan 2025 show harm or no learning gain for unguided use. The honest summary is that **design and usage determine the outcome**.
 - Lehmann 2025 found no overall effect, and its prior-knowledge finding changed between versions.
 - Many techniques have strong lab evidence but little field evidence at university level for each specific discipline.

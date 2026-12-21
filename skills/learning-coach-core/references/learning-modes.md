@@ -21,7 +21,7 @@ Do not teach yet. Greet in one short line, then ask only: what subject or course
 | | Normal | Widget | Ultra |
 |---|---|---|---|
 | Goal | read and fix | watch and understand | prove you can do it |
-| Where | in the chat | one published page | one bigger published page |
+| Where | in the chat | one interactive artifact page | one bigger split-view interactive artifact |
 | Explanation | written, one idea per step | captions per step | captions plus extra "why" notes |
 | Video player (timeline, chapters, speed) | no | yes | yes |
 | Moving algebra (slide, strike, shelf) | no | yes | yes |
@@ -56,7 +56,7 @@ Check: your answer should be ...
 
 ### Widget mode
 
-One published page that behaves like a short video. The build recipe is in `widget-page-spec.md`. In short:
+One self-contained interactive artifact page that behaves like a short video. The build recipe is in `widget-page-spec.md`, and cross-agent delivery is in `artifact-delivery.md`. In short:
 
 - Player: draggable red timeline, play and pause, speeds 0.5, 0.75, 1 and 1.5 times, time display, chapter ticks and a chapter list. Buttons never move or resize.
 - Everything on screen is a pure function of the timeline position, so scrubbing backward and forward works.
@@ -98,7 +98,7 @@ These values are the learner's stated preference, about twice as slow as a typic
 4. **Name the student's mistakes** specifically, from their own work, when they supplied work. If the problem comes from their lecturer's board, point out any mistakes on the board.
 5. **Every lesson ends with the student acting**: a similar problem, the quiz, or a one-line summary with a confidence rating.
 6. **Page quality:** works on a phone and in dark mode. Test at phone width (about 390 pixels) when a browser is available, and say plainly if it could not be tested. Real drawings only, never ASCII art. Color is never the only signal (add a symbol, an underline or a label).
-7. **Where the page lives:** publish it as an artifact when the host offers one. Otherwise write one self-contained `.html` file (default folder `lessons/`, which is git-ignored) and tell the student how to open it. Inline chat widgets are unreliable on phones, so do not rely on them.
+7. **Where the page lives (cross-agent Artifact delivery):** every page must be a single self-contained, offline-first HTML artifact (zero external CDN required, CSP-safe). Publish it using the host's native Artifact UI when available (such as Claude Artifacts or Antigravity HTML Artifacts). For terminal and IDE agents without a built-in artifact pane (Codex, Gemini CLI, Cursor, Windsurf, Claude Code, Cline, OpenCode, Copilot), compile the verified JSON spec with `python3 scripts/build_artifact.py` into `lessons/<slug>.html` (git-ignored) and open or refresh the local Claude-style workbench with `python3 scripts/artifact_studio.py`. See `artifact-delivery.md` for the full host matrix.
 8. **Uncertain facts** (data values, constants) are labeled as approximate or sourced, in every mode.
 
 ## Subject fit

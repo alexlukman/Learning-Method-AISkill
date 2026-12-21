@@ -1,131 +1,131 @@
-# Learning Method Skills
+# Learning Method AI Skills (Universal Multi-Agent Edition + Interactive Artifacts UI)
 
-A set of Agent Skills that turn Claude Code into a university STEM tutor built on learning-science findings. It is designed to make the student do the thinking: predict, attempt, explain, retrieve and transfer, with hints instead of answer dumps.
+A universal, multi-agent remake of [Learning-Method-AISkill](https://github.com/alexlukman/Learning-Method-AISkill) that turns **any AI coding or chat agent** (not only Claude) into an evidence-based university STEM tutor **and** gives every agent the ability to build **Claude-Artifacts-style interactive HTML/SVG/Canvas learning UIs** completely offline.
 
-**Status: version 0.1, not live-tested.** The files were written and statically checked. No live model evaluation and no student study has been run. See [Limitations](#limitations) and `evals/evaluation-results.md`.
+## What changed in this universal remake
 
-## What is in the repository
+1. **Works with 10+ AI agents out of the box (no Claude lock-in):**
+   - Canonical skills live in `skills/` following the open Agent Skills format (`SKILL.md` + `references/`).
+   - Ships with native entry points for **Google Antigravity** (`.agents/skills.json`, `plugin.json`, `GEMINI.md`), **OpenAI Codex** (`AGENTS.md`), **Gemini CLI** (`GEMINI.md`), **Cursor** (`.cursor/rules/learning-method.mdc`), **GitHub Copilot** (`.github/copilot-instructions.md`), **Windsurf**, **Cline / Roo Code**, **OpenCode**, and **Claude Code** (`CLAUDE.md`).
+   - Includes `scripts/install.py` to install or symlink skills into any agent's project or global folder, plus `--export-prompt` for web chat agents without filesystem skills (ChatGPT, Gemini Web, DeepSeek, Poe, Open WebUI, LM Studio).
+2. **Claude-Artifacts-style interactive UI on EVERY AI agent:**
+   - **New `interactive-artifact-ui` skill** (`skills/interactive-artifact-ui/`): teaches any model how to create interactive, responsive, light/dark, offline-first HTML artifacts.
+   - **Zero-CDN Artifact Compiler (`scripts/build_artifact.py`)**: compiles a Python-verified JSON lesson spec into a single self-contained `.html` artifact with a built-in offline TeX-to-HTML/SVG math renderer, FLIP equation morphing, SVG pointers and substitution arrows, synced plots/transforms/memory traces, step puzzles with error-coded non-leaking hints, live-slider Explore Lab, lined Notebook page, and unaided Quiz. Never hangs at `0:00 / 0:00` offline or in strict CSP artifact iframes.
+   - **Local Claude-Style Artifact Studio (`scripts/artifact_studio.py`)**: zero-dependency Python workbench (`http://127.0.0.1:4173`) that gives any terminal or IDE agent a live auto-reloading Artifacts pane with **Preview / Split / Code** views, **Desktop / 768px / 390px Phone** viewport frames, **Light / Dark** theme sync, **Copy HTML**, **Download**, and a searchable lesson sidebar.
 
-One shared core skill and nine subject skills.
+## Repository layout
 
-| Skill | Covers |
-|---|---|
-| `learning-coach-core` | Shared engine: learning cycle, diagnostic start, hint ladder, mastery states, review log, anti-dependency rules, evidence notes |
-| `calculus-coach` | Limits, derivatives, integrals, series, multivariable and vector calculus |
-| `linear-algebra-coach` | Systems, subspaces, orthogonality, determinants, eigenvalues, SVD |
-| `programming-coach` | Python, C, C++ and Java: syntax, memory, data structures, debugging |
-| `physics-coach` | Mechanics, waves, thermodynamics, electricity and magnetism, circuits |
-| `math-coach` | Ordinary differential equations, discrete mathematics and proofs, probability and statistics |
-| `chemistry-coach` | General chemistry, equilibrium, thermochemistry, acids and bases, intro organic |
-| `mechanical-engineering-coach` | Statics, dynamics, mechanics of materials, thermodynamics, fluids, heat transfer |
-| `electrical-engineering-coach` | Circuits, transients, op-amps, devices, digital logic, signals and systems |
-| `biomedical-engineering-coach` | Physiology for engineers, biomechanics, biofluids, bioelectricity, biosignals |
-
-Each subject skill has `SKILL.md` plus a `references/` folder with `subject-pedagogy.md`, `misconception-library.md` and `worked-dialogues.md`. `programming-coach` also has `language-notes.md`. The core skill's references hold the teaching protocol, the assessment system, the spaced-review format and the research evidence.
-
+```text
+skills/                                # Canonical Agent Skills (single source of truth)
+  learning-coach-core/                 # Shared tutoring engine, modes, delivery matrix, annotate_photo.py, examples
+  interactive-artifact-ui/             # Universal Claude-Artifacts-style interactive UI skill
+  calculus-coach/                      # Limits, derivatives, integrals, series, multivariable
+  linear-algebra-coach/                # Systems, subspaces, orthogonality, eigenvalues, SVD
+  programming-coach/                   # Python, C, C++, Java: memory, data structures, debugging
+  physics-coach/                       # Mechanics, waves, thermodynamics, E&M, circuits
+  math-coach/                          # ODEs, discrete math and proofs, probability and statistics
+  chemistry-coach/                     # General chemistry, equilibrium, thermochemistry, intro organic
+  mechanical-engineering-coach/        # Statics, dynamics, mechanics of materials, thermo, fluids, heat transfer
+  electrical-engineering-coach/        # Circuits, transients, op-amps, devices, digital logic, signals
+  biomedical-engineering-coach/        # Physiology for engineers, biomechanics, biofluids, bioelectricity
+scripts/
+  install.py                           # Multi-agent skill installer and single-prompt exporter
+  build_artifact.py                    # Verified JSON -> offline-first HTML Artifact compiler
+  artifact_studio.py                   # Local Claude-Artifacts-style live browser workbench
+AGENTS.md  GEMINI.md  CLAUDE.md        # Zero-install root entry points
+plugin.json                            # Native Antigravity plugin manifest
+.agents/skills.json                    # Antigravity workspace skill auto-discovery
+.cursor/rules/learning-method.mdc      # Native Cursor rule
+.github/copilot-instructions.md        # Native GitHub Copilot instructions
+evals/                                 # Scenarios, rubric, validate_repo.py, verify_examples.py
+lessons/                               # Generated HTML artifacts & JSON specs (git-ignored)
+learning-record/                       # Personal progress notes & profile (git-ignored)
 ```
-.claude/skills/
-  learning-coach-core/   SKILL.md + references/ (5 files)
-  calculus-coach/        SKILL.md + references/ (3 files)
-  linear-algebra-coach/  ...
-  programming-coach/     ... + language-notes.md
-  physics-coach/  math-coach/  chemistry-coach/
-  mechanical-engineering-coach/  electrical-engineering-coach/  biomedical-engineering-coach/
-evals/
-  scenarios.md  evaluation-rubric.md  evaluation-results.md
-  verify_examples.py  validate_repo.py
-learning-record/         created on use, git-ignored (your progress notes)
-```
 
-## Installation
+## Quick start by AI agent
 
-**Option 1, project use (recommended).** Clone the repository and open it in Claude Code. Skills in `.claude/skills/` load for that project.
+### Option 1: Open directly in your agent (zero install)
+
+Clone this repository and open it in **Antigravity**, **Codex**, **Cursor**, **Windsurf**, **Gemini CLI**, **GitHub Copilot**, **Cline**, **OpenCode**, or **Claude Code**. Root discovery files (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.agents/skills.json`, `.cursor/rules/`, `.github/copilot-instructions.md`) activate the skills automatically.
+
+### Option 2: Install into any agent (project or global)
 
 ```bash
-git clone https://github.com/alexlukman/Learning-Method-Skill.git
-cd Learning-Method-Skill
-claude
+# See all supported agents and target directories
+python3 scripts/install.py --list
+
+# Install globally for your favorite agent(s)
+python3 scripts/install.py --agent antigravity --scope global
+python3 scripts/install.py --agent codex --scope global
+python3 scripts/install.py --agent cursor --scope global
+python3 scripts/install.py --agent gemini --scope global
+python3 scripts/install.py --agent claude --scope global
+python3 scripts/install.py --agent windsurf --scope global
+python3 scripts/install.py --agent copilot --scope global
+python3 scripts/install.py --agent cline --scope global
+python3 scripts/install.py --agent opencode --scope global
+
+# Or install into another project folder for multiple agents at once
+python3 scripts/install.py --agent all --scope project --project-dir /path/to/your/repo
 ```
 
-**Option 2, all your projects.** Copy the skill folders into your personal skills folder.
+### Option 3: Web chat agents (ChatGPT, Gemini Web, DeepSeek, Poe, Open WebUI)
+
+Export a single copy-paste system prompt bundling `learning-coach-core`, `interactive-artifact-ui`, and an optional subject coach:
 
 ```bash
-cp -r .claude/skills/* ~/.claude/skills/
+python3 scripts/install.py --export-prompt learning-method-prompt.md --subject calculus-coach
 ```
 
-Always keep `learning-coach-core` next to any subject skill (its `references/` folder holds the mode specs too). Each subject skill tells Claude to load the core first.
+## Using the Claude-Artifacts-style UI on any agent
 
-## How to use it
+### 1. Start the local Artifact Studio (for CLI & IDE agents)
 
-Ask in plain language, for example:
+```bash
+python3 scripts/artifact_studio.py --dir lessons --port 4173 --open
+```
 
-- "Teach me eigenvalues. I know elimination."
-- "Quiz me on integration techniques."
-- "I'm stuck on this statics problem. Hints only."
-- "Review what I got wrong last time."
+The Studio opens immediately with the built-in offline **Calculus Ultra Artifact** demo (`Product Rule on x^2 sin(x)`), and watches `lessons/` live. Whenever your AI agent compiles or updates an `.html` file in `lessons/`, the Studio detects it within ~1 second and hot-reloads it into the preview pane.
 
-The skills choose a level from your answers, give hints in five steps, and ask you for a short summary at the end of a session. Say "hints only" if you do not want the answer. If you want the full solution, ask: it will give it, then follow with a similar problem for you to try.
+### 2. Compile a verified lesson spec into an Artifact
 
-Progress notes are written to `learning-record/<subject>.md` in your working folder. That folder is git-ignored so your notes are not committed.
+```bash
+python3 scripts/build_artifact.py skills/learning-coach-core/examples/calculus-ultra-artifact.json -o lessons/product-rule.html
+```
+
+### 3. Native Artifact hosts (Antigravity, Claude Web/Desktop, ChatGPT Canvas)
+
+When running inside a host that already has a built-in HTML Artifact pane (such as **Antigravity HTML Artifacts** or **Claude Artifacts**), the agent follows `skills/learning-coach-core/references/artifact-delivery.md` and publishes the self-contained, zero-CDN HTML directly in the host's Artifact pane.
 
 ## Learning modes: Normal, Widget, Ultra
 
-Every subject coach can teach in three modes. Say which one you want each time. If you do not, it asks.
+Every subject coach teaches in three modes (ask by name, or the tutor asks once):
 
-| | Normal | Widget | Ultra |
+| Feature | Normal | Widget | Ultra |
 |---|---|---|---|
 | Goal | read and fix | watch and understand | prove you can do it |
-| Where | in the chat | one published page like a short video | one bigger page |
-| Moving algebra, pointers, synced picture | no | yes | yes |
-| "Pick the next step" puzzles, explore lab, notebook page, quiz | no | no | yes |
-| Length | quick read | 2 to 4 minutes | 5 to 8 minutes plus practice |
+| Delivery | in chat | self-contained interactive artifact | split-view interactive artifact workbench |
+| Moving algebra (FLIP morph, strike-out, rule shelf, pointers) | no | yes | yes |
+| Synced visual (graph + tangent, linear transform, memory trace, bar ledger, SVG) | table at most | yes | yes |
+| "Pick the next step" puzzles (error-coded non-leaking hints) | no | no | yes |
+| Live-slider Explore Lab + preset cases | no | no | yes |
+| Lined Notebook markup page | no | last chapter | full notebook tab |
+| Plug-back check + unaided Quiz + "Copy Learning Record Summary" | check numbers | answer check | yes |
 
-Widget and Ultra pages are built from numbers that were verified in code first, and they are meant to work on a phone and in dark mode. They fit calculus, linear algebra, physics and electrical engineering best. Programming, math, chemistry (calculations) and mechanical engineering are a good fit. Biomedical engineering is a partial fit, and descriptive material is better in Normal mode with retrieval practice. Each subject skill says what moves and what the picture shows. Specs: `.claude/skills/learning-coach-core/references/learning-modes.md` and `widget-page-spec.md`. Generated pages go to `lessons/` when the host cannot publish them (git-ignored).
-
-A Widget is mostly watching, so it ends with a similar problem to do unaided. Send a photo of your handwritten work and the tutor marks it up like a teacher (red wrong, green fix, yellow could be better, tick correct), using `.claude/skills/learning-coach-core/scripts/annotate_photo.py` where it can run Python. A starter profile you can fill in is in `learner-profile.md`.
-
-## How the skills fit together
-
-1. A subject skill matches by its description and loads.
-2. It loads `learning-coach-core` for the shared rules. Where they conflict, the subject skill decides subject content and the core decides learning-integrity rules.
-3. Reference files load only when needed (progressive disclosure), which keeps each `SKILL.md` short.
-
-## Evidence summary
-
-Evidence levels used in the files: **A** direct (same population and task), **B** transferable, **C** general learning science, **D** design hypothesis.
-
-- Retrieval practice, spacing, interleaving, worked examples with fading, self-explanation and active learning have support in the general learning-science literature (Level B or C).
-- Warnings about AI: a randomized study reported that unrestricted AI access harmed later unaided math performance, while a guarded tutor reduced the harm (Bastani 2025). A randomized study reported gains from a designed AI physics tutor (Kestin 2025). Other 2025 work reports that heavy reliance can reduce metacognitive effort (Fan 2025).
-- A 2025 ChatGPT meta-analysis (Wang and Fan) was retracted in April 2026 and is **not** used as support.
-- Mastery thresholds, review intervals and success-rate targets are design hypotheses (Level D), not research results.
-- There is no verified controlled study of Claude-based tutoring, and no verified study of AI tutors for most of the disciplines covered here.
-
-Details, with verification status for each citation, are in `.claude/skills/learning-coach-core/references/research-evidence.md`.
-
-## Checks you can run
+## Verification checks you can run
 
 ```bash
-python3 evals/verify_examples.py   # needs sympy; uses gcc and javac if present
-python3 evals/validate_repo.py     # structure, frontmatter, links, dash check
+python3 evals/validate_repo.py     # skills, frontmatter, links, adapters, artifact compiler, studio smoke test, installer, dash check
+python3 evals/verify_examples.py   # verifies 50+ STEM math/code examples + Ultra demo numbers (needs sympy; gcc/javac optional)
 ```
 
-The first checks the numbers and code outputs in the examples. The second checks structure. Neither tests teaching quality.
+## Evidence honesty & limitations
 
-## Limitations
-
-- **Not tested with a live model.** Scenarios and a rubric are provided in `evals/`. Nothing has been run or scored.
-- **No outcome evidence.** It is unknown whether students learn more with these skills.
-- **Frontmatter rules are unverified.** The Agent Skills specification could not be fetched while building this. The name and description limits were used from prior knowledge. Check them against the current Claude Code documentation.
-- **Some citations are only partly verified.** Items are marked in the evidence file. Do not copy a citation from this repository into your own work without checking it.
-- **Subject coverage is a default, not your syllabus.** Topic lists follow common university courses. Tell the tutor your course, textbook and exam format.
-- **Practical skills.** Conversation does not replace laboratories, workshops or clinical training. Boundaries are written into the engineering, chemistry and biomedical skills. This is education, not medical, structural or electrical safety advice.
-- **Academic integrity.** The skills coach rather than complete graded work, and will not solve an exam in progress. Follow your institution's rules.
-- **Models make mistakes.** Check key results against your textbook.
+- All pedagogical evidence levels (**A** direct, **B** transferable, **C** general learning science, **D** design hypothesis) and citation caveats are preserved faithfully in `skills/learning-coach-core/references/research-evidence.md`.
+- No live student study has been run on this multi-agent skill suite.
+- Conversation does not replace laboratories, workshops, licensed engineering review, or clinical care.
 
 ## Credit
 
-The three-mode idea (Normal, Widget, Ultra), the page features and timing, the page-building recipe, the photo-marking method and the example pages come from **Teach Me Anything** by Kenzie (GitHub [@MyBoyAKS](https://github.com/MyBoyAKS), repository https://github.com/MyBoyAKS/Teach-Me-Anything), and from a learner's written description of how they like to learn. The documents there are CC BY 4.0. The code (`scripts/annotate_photo.py` and the three pages in `examples/`) is MIT licensed and copied unchanged except for a header comment. The mode files here adapt that work to this repository's rules, add subject fit and verification rules, and are changed from the originals. An older uploaded copy of that project was cut off, so the current repository was read instead. Its evidence table is quoted from its own note and has not been independently verified.
-
-## Contributing and license
-
-No license has been chosen yet. Add one before sharing publicly. Nothing in this repository has been committed or pushed by the tooling that created it.
+- Remade for multi-agent compatibility and offline Claude-Artifacts-style interactive UI from [Learning-Method-AISkill](https://github.com/alexlukman/Learning-Method-AISkill) by [@alexlukman](https://github.com/alexlukman).
+- The three-mode design (Normal, Widget, Ultra), animation pacing, photo-marking script (`scripts/annotate_photo.py`), and three reference demos in `skills/learning-coach-core/examples/` come from **Teach Me Anything** by Kenzie ([@MyBoyAKS](https://github.com/MyBoyAKS), https://github.com/MyBoyAKS/Teach-Me-Anything), with documents under CC BY 4.0 and code under the MIT License (`skills/learning-coach-core/examples/LICENSE-CODE-MIT.txt`).

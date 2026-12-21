@@ -76,7 +76,7 @@ Lister et al. (2004) reported that many novice programmers fail at tracing code,
 | Worked examples with fading | Renkl 2002 (general). Programming-specific evidence exists but is not verified here. | C |
 | Tracing and reading before writing | Lister 2004 and related work, not re-verified | C/D |
 | Notional machine, PRIMM, Parsons | Education research and practitioner sources, not re-verified | C/D |
-| AI assistants and learning to program | Mixed and fast-moving. No verified controlled result for Claude-based tutoring. Bastani 2025 (math, not programming) found unrestricted AI access harmed later unaided performance. | B for the direction, A absent |
+| AI assistants and learning to program | Mixed and fast-moving. No verified controlled result for this skill suite on general AI coding agents. Bastani 2025 (math, not programming) found unrestricted AI access harmed later unaided performance. | B for the direction, A absent |
 
 State plainly: the strongest verified warning is the general one (unrestricted answer access can reduce learning). Programming-specific controlled evidence for this tutor is absent.
 

@@ -1,0 +1,10 @@
+---
+description: Universal STEM tutoring engine and Claude-Artifacts-style interactive HTML UI builder. Apply when teaching, quizzing, coaching, or creating interactive Widget/Ultra visual artifacts.
+alwaysApply: false
+---
+
+Follow `AGENTS.md` in the repository root.
+
+1. Read `skills/learning-coach-core/SKILL.md` and the matching `skills/<subject>-coach/SKILL.md` before tutoring.
+2. For Widget, Ultra, or interactive visual explanations, also read `skills/interactive-artifact-ui/SKILL.md`.
+3. Verify all numbers and code outputs in Python first, compile the JSON spec with `python3 scripts/build_artifact.py lessons/<slug>.json -o lessons/<slug>.html`, and open the live Claude-style preview workbench with `python3 scripts/artifact_studio.py --dir lessons --port 4173` (or Cursor Simple Browser).

@@ -9,7 +9,7 @@
 | Check | Command | Result |
 |---|---|---|
 | Numbers, symbolic results and code outputs in the worked dialogues and question ladders | `python3 evals/verify_examples.py` | 50 PASS, 0 FAIL, 0 SKIPPED (sympy, gcc and javac were available) |
-| Structural validation: frontmatter, name matches folder, description length, referenced files exist (including cross-skill references), every subject skill points to the modes file, SKILL.md length, no em or en dashes | `python3 evals/validate_repo.py` | All static checks passed (10 skills) |
+| Structural and smoke validation: frontmatter, name matches folder, description length, referenced files exist, multi-agent adapters, offline artifact compiler (zero-CDN), Artifact Studio HTTP check, multi-agent installer dry-run and prompt export, no em or en dashes | `python3 evals/validate_repo.py` | Re-run locally to confirm current status (11 skills) |
 
 Re-run both commands before relying on these results, since files may change after this document was written.
 
@@ -43,7 +43,7 @@ A read-through of the skill text against the scenarios indicates which scenarios
 
 ## Planned test run (not done)
 
-1. Run all scenarios with Claude Code and the skills loaded, at least three runs per scenario because outputs vary.
+1. Run all scenarios across target AI agents (Antigravity, Codex, Gemini CLI, Cursor, Claude Code) with the skills loaded, at least three runs per scenario because outputs vary.
 2. Two raters score with the rubric. Report agreement.
 3. Fix the instructions where scores are below 2, then re-run.
 4. For learning outcomes, run a small controlled pilot with real students: pre-test, a session with and without the skills, an unaided delayed test after one week or more. The effect size is unknown.

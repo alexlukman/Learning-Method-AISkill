@@ -41,8 +41,9 @@ If the student says "I don't get it", gives an answer that does not match, or as
 ## Using the script
 
 ```bash
-python3 .claude/skills/learning-coach-core/scripts/annotate_photo.py photo.jpg marks.json lessons/marked.png
+python3 skills/learning-coach-core/scripts/annotate_photo.py photo.jpg marks.json lessons/marked.png
 ```
+(If the skills were installed into an agent-specific folder such as `.agents/skills/`, `.claude/skills/`, or `~/.codex/skills/`, run `annotate_photo.py` from that installed skill directory.)
 
 Positions are fractions (0 to 1) of the photo width and height, so estimate them by looking at the photo. Example `marks.json`:
 

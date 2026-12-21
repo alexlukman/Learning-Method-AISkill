@@ -78,6 +78,20 @@ record(close(y, 4) and close(dydt, -0.375), "calc: ladder related rates dy/dt = 
 H = sum(1 / k for k in range(1, 100001))
 record(H > math.log(100000), "calc: harmonic partial sum exceeds ln n (illustration of divergence)")
 
+# Ultra Artifact Demo (skills/learning-coach-core/examples/calculus-ultra-artifact.json)
+f_demo = x**2 * sp.sin(x)
+df_demo = sp.diff(f_demo, x)
+record(sp.simplify(df_demo - (2 * x * sp.sin(x) + x**2 * sp.cos(x))) == 0,
+       "ultra demo: d/dx(x^2 sin x) = 2x sin x + x^2 cos x")
+record(sp.simplify(df_demo.subs(x, sp.pi) + sp.pi**2) == 0 and close(float(df_demo.subs(x, sp.pi)), -9.8696, 1e-3),
+       "ultra demo: y'(pi) = -pi^2 approx -9.8696")
+record(close(float(f_demo.subs(x, 1)), 0.8415, 1e-3) and close(float(df_demo.subs(x, 1)), 2.2232, 1e-3),
+       "ultra demo: y(1) approx 0.8415, y'(1) approx 2.2232")
+df_q2 = sp.diff(x * sp.cos(x), x)
+record(sp.simplify(df_q2.subs(x, sp.pi / 2) + sp.pi / 2) == 0,
+       "ultra demo quiz Q2: d/dx(x cos x) at pi/2 is -pi/2")
+record((-1) * 5 + 3 * 4 == 7, "ultra demo quiz Q3: (fg)'(2) = (-1)(5) + (3)(4) = 7")
+
 # ---------------------------------------------------------------- core physics dialogue
 g = 9.8
 record(close(g * math.sin(math.radians(30)), 4.9), "core: 5 kg on frictionless 30 deg incline a = 4.9 m/s^2")

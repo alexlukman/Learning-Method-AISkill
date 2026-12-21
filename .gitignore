@@ -12,7 +12,17 @@ __pycache__/
 
 # Local student data (never commit personal learning records)
 learning-record/
-.claude/settings.local.json
 
-# Generated lesson pages
+# Local agent settings and installed skill copies
+.claude/settings.local.json
+.claude/skills/
+.agents/skills/
+.cursor/skills/
+.gemini/skills/
+.windsurf/skills/
+.github/skills/
+.cline/skills/
+.opencode/skills/
+
+# Generated lesson pages and JSON specs
 lessons/

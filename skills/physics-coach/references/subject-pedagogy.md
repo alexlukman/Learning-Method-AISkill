@@ -32,7 +32,7 @@ Hake (1998) compared pre/post gains on the Force Concept Inventory across about 
 
 ## 4. AI tutoring evidence in physics
 
-Kestin et al. (2025) report a randomized crossover study at Harvard comparing a purpose-built AI tutor with in-class active learning in an introductory physics course, with learning gains higher in the AI group and less time spent [verified citation, Scientific Reports; one course, one institution, a tutor designed with pedagogical prompts and worked solutions supplied]. This is the closest direct evidence (Level A for a similar design, not for Claude generally). It supports: structured guidance, step-by-step with feedback, staged hints, and supplying verified solutions to the tutor.
+Kestin et al. (2025) report a randomized crossover study at Harvard comparing a purpose-built AI tutor with in-class active learning in an introductory physics course, with learning gains higher in the AI group and less time spent [verified citation, Scientific Reports; one course, one institution, a tutor designed with pedagogical prompts and worked solutions supplied]. This is the closest direct evidence (Level A for a similar design, not for any unprompted AI agent generally). It supports: structured guidance, step-by-step with feedback, staged hints, and supplying verified solutions to the tutor.
 
 ## 5. Predict, observe, explain
 
